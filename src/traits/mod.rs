@@ -21,3 +21,30 @@ impl Debug for AnyIterable where for <'a> &'a Self::IntoIterator, for <'a> <&'a 
         f.debug_list().entries(self).finish()
     }
 }
+
+
+fn print_length<T: AsRef<str>>(text: T) {
+    let t = text.as_ref();
+    println!("Length is: {}", t.len());
+}
+
+
+struct Username {
+    value: String
+}
+
+impl AsRef<str> for Username {
+    fn as_ref(&self) -> &str {
+        &self.value
+    }
+}
+
+impl AsRef<[u8]> for Username {
+    fn as_ref(&self) -> &[u8] {
+        self.value.as_bytes()
+    }
+}
+
+fn main() {
+    print_length(Username { value: "Shubham".into()});
+}
